@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="460" fill="#0d1117"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#e6edf3">/api/approvals — explicit policy per route</text>
+  <text x="40" y="82" font-size="15" fill="#8b949e">Before: no endpoint policy (only the opt-in global fallback). After: every route declares one.</text>
+
+  <!-- table header -->
+  <text x="40" y="130" font-size="14" font-weight="600" fill="#8b949e">Caller</text>
+  <text x="300" y="130" font-size="14" font-weight="600" fill="#8b949e">GET /pending · GET /{type}/{id}</text>
+  <text x="640" y="130" font-size="14" font-weight="600" fill="#8b949e">POST approve · POST reject</text>
+  <line x1="40" y1="142" x2="920" y2="142" stroke="#30363d"/>
+
+  <!-- rows -->
+  <text x="40" y="180" font-size="16" fill="#e6edf3">Anonymous</text>
+  <text x="300" y="180" font-size="16" font-weight="600" fill="#f85149">401 Unauthorized</text>
+  <text x="640" y="180" font-size="16" font-weight="600" fill="#f85149">401 — decision unchanged</text>
+
+  <text x="40" y="225" font-size="16" fill="#e6edf3">Attendee</text>
+  <text x="300" y="225" font-size="16" font-weight="600" fill="#f85149">403 Forbidden</text>
+  <text x="640" y="225" font-size="16" font-weight="600" fill="#f85149">403 — decision unchanged</text>
+
+  <text x="40" y="270" font-size="16" fill="#e6edf3">Curator</text>
+  <text x="300" y="270" font-size="16" font-weight="600" fill="#3fb950">200 OK</text>
+  <text x="640" y="270" font-size="16" font-weight="600" fill="#f85149">403 — decision unchanged</text>
+
+  <text x="40" y="315" font-size="16" fill="#e6edf3">Organizer</text>
+  <text x="300" y="315" font-size="16" font-weight="600" fill="#3fb950">200 OK</text>
+  <text x="640" y="315" font-size="16" font-weight="600" fill="#3fb950">200 OK — decision updated</text>
+
+  <line x1="40" y1="340" x2="920" y2="340" stroke="#30363d"/>
+  <text x="40" y="372" font-size="15" fill="#8b949e">Reads: RequireOrganizerOrCurator · Decisions: RequireOrganizer</text>
+  <text x="40" y="398" font-size="15" fill="#8b949e">CI: ubuntu-24.04 + postgres:17 for E2E · contents:read · no secrets in step if: · GITLEAKS via job env</text>
+  <text x="40" y="430" font-size="14" fill="#f0883e">Test status: the new endpoint tests build (0 errors, 0 warnings) but have not run here; CI must confirm.</text>
+</svg>
